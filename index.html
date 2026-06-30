@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Random Compliment Generator</title>
+</head>
+<body>
+
+    <h1>Compliment Generator 😊</h1>
+
+    <label>Enter your name:</label>
+    <input type="text" id="userName" placeholder="Your name">
+    <button onclick="giveCompliment()">Get Compliment</button>
+
+    <p id="result"></p>
+
+    <script>
+        function giveCompliment() {
+            let name = document.getElementById("userName").value;
+
+            let compliments = [
+                "you have an amazing personality! 🌟",
+                "you are incredibly smart! 🧠",
+                "you can achieve great things! 🚀",
+                "your smile can brighten anyone's day! 😊",
+                "you are stronger than you think! 💪",
+                "you are a wonderful friend! ❤️",
+                "you have great potential! ⭐"
+            ];
+
+            if (name === "") {
+                document.getElementById("result").innerHTML =
+                    "Please enter your name!";
+            } else {
+                // Pick a random compliment
+                let randomIndex = Math.floor(Math.random() * compliments.length);
+
+                document.getElementById("result").innerHTML =
+                    "Hello, " + name + ", " + compliments[randomIndex];
+            }
+        }
+    </script>
+
+</body>
+</html>
